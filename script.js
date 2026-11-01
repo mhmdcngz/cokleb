@@ -16,6 +16,15 @@ const setMenu = (open) => {
 hamburger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
+// Logo: sayfanın en üstüne döner. Hero sabitlendiği (pin) için #hero çapası çalışmıyor; doğrudan 0'a kaydırıyoruz.
+// Uzun animasyonu geriye oynatmamak için anında gider.
+document.querySelectorAll('a.logo').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  setMenu(false);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  history.replaceState(null, '', location.pathname + location.search);
+}));
+
 // Hero: kaydırmaya bağlı hikâye animasyonu
 const hero = document.getElementById('hero');
 
