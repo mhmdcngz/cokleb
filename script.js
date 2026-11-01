@@ -456,7 +456,11 @@ if (orderForm) {
     if (submitBtn.disabled) return;
     alertEl.textContent = '';
     const name = field('f-name'), phone = field('f-phone'), city = field('f-city'), address = field('f-address');
-    const cart = readCart().filter((l) => rows.some((r) => r.dataset.id === l.id));
+    // Fiyatı her zaman sayfadaki güncel fiyattan al (eski sepetlerde eski fiyat kalmış olabilir)
+    const cart = readCart().flatMap((l) => {
+      const row = rows.find((r) => r.dataset.id === l.id);
+      return row ? [{ ...l, price: Number(row.dataset.price) }] : [];
+    });
     const digits = phone.value.replace(/\D/g, '');
 
     const nameOk = name.value.trim().length >= 2;

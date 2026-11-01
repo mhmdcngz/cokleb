@@ -334,8 +334,7 @@ a { color: inherit; }
 .product-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 1.5rem 1.75rem; }
 .product h3 { font-size: 1.45rem; }
 .product-desc { margin: 0.6rem 0 1.25rem; flex: 1; }
-.product-price { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: 1.6rem; color: var(--cikolata); }
-.price-note { margin: 0.15rem 0 1.1rem; font-size: 0.78rem; color: #6f655b; }
+.product-price { margin: 0 0 1rem; font-family: var(--font-head); font-weight: 700; font-size: 1.6rem; color: var(--cikolata); }
 
 .btn-add {
   align-self: flex-start;
