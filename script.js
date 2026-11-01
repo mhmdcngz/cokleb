@@ -371,7 +371,7 @@ document.querySelectorAll('.btn-add').forEach((btn) => {
 // Sipariş formu: sepetle eşleşir, toplamı hesaplar, WhatsApp mesajı hazırlar
 const orderForm = document.getElementById('order-form');
 if (orderForm) {
-  const WA_NUMBER = '905000000000';
+  const WA_NUMBER = '905443726446';
   const fmt = (n) => `${n.toLocaleString('tr-TR')} ₺`;
   const rows = [...orderForm.querySelectorAll('.order-row')];
   const totalEl = document.getElementById('order-total');
