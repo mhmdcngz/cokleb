@@ -335,22 +335,22 @@
           <p class="order-alert" id="order-alert" role="alert"></p>
           <div class="field">
             <label for="f-name">Ad Soyad</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="60" required>
             <p class="field-error" id="e-name" role="alert"></p>
           </div>
           <div class="field">
             <label for="f-phone">Telefon</label>
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" maxlength="17" required>
             <p class="field-error" id="e-phone" role="alert"></p>
           </div>
           <div class="field">
             <label for="f-city">Şehir</label>
-            <input id="f-city" name="city" type="text" autocomplete="address-level1" required>
+            <input id="f-city" name="city" type="text" autocomplete="address-level1" maxlength="40" required>
             <p class="field-error" id="e-city" role="alert"></p>
           </div>
           <div class="field">
             <label for="f-address">Adres</label>
-            <textarea id="f-address" name="address" rows="2" autocomplete="street-address" required></textarea>
+            <textarea id="f-address" name="address" rows="2" autocomplete="street-address" maxlength="300" required></textarea>
             <p class="field-error" id="e-address" role="alert"></p>
           </div>
           <fieldset class="field order-products">
@@ -384,10 +384,11 @@
           <div class="order-total"><span>Toplam</span><strong id="order-total">0 ₺</strong></div>
           <div class="field">
             <label for="f-note">Not <small>(isteğe bağlı)</small></label>
-            <textarea id="f-note" name="note" rows="3"></textarea>
+            <textarea id="f-note" name="note" rows="3" maxlength="500"></textarea>
           </div>
           <input type="checkbox" name="botcheck" class="order-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn-submit" id="order-submit">Siparişi Gönder</button>
+          <button type="button" class="btn-wa-alt" id="order-wa"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21l1.65-4.8A9 9 0 1 1 8 19.6Z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2Z"/></svg>ya da WhatsApp'tan gönder</button>
           <p class="order-hint">Demo sitedir; siparişler ekibimize e-posta olarak ulaşır, ödeme alınmaz.</p>
         </form>
         <div class="order-done" id="order-done" tabindex="-1" hidden>
@@ -401,6 +402,8 @@
     </section>
   </main>
 
+  <a class="wa-float" href="https://wa.me/905443726446?text=Merhaba%2C%20%C3%87okLeb%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21l1.65-4.8A9 9 0 1 1 8 19.6Z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2Z"/></svg></a>
+
   <footer id="footer" class="site-footer">
     <div class="footer-inner">
       <div class="footer-grid">
@@ -412,6 +415,7 @@
           <h2>İletişim</h2>
           <p>Ağın, Elazığ</p>
           <p><a href="mailto:merhaba@cokleb.com">merhaba@cokleb.com</a></p>
+          <p><a href="https://wa.me/905443726446" target="_blank" rel="noopener">WhatsApp: 0544 372 64 46</a></p>
         </div>
         <nav class="footer-nav" aria-label="Alt menü">
           <h2>Menü</h2>

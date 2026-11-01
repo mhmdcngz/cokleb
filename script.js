@@ -451,42 +451,67 @@ if (orderForm) {
     done.focus();
   };
 
-  orderForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (submitBtn.disabled) return;
+  // Doğrulama: boş ya da anlamsız gönderim olmasın
+  const inputs = { name: field('f-name'), phone: field('f-phone'), city: field('f-city'), address: field('f-address') };
+  const clean = (v) => v.replace(/\s+/g, ' ').trim();
+  // Türkiye cep numarası: 5xx…, 05xx…, 905xx…, +905xx… kabul; 0 5xx xxx xx xx biçimine çevrilir
+  const normPhone = (v) => {
+    const d = v.replace(/\D/g, '').replace(/^(90|0)(?=5\d{9}$)/, '');
+    return /^5\d{9}$/.test(d) ? `0${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6, 8)} ${d.slice(8)}` : null;
+  };
+  const RULES = {
+    name: [(v) => /^[\p{L}.'’-]{2,}( [\p{L}.'’-]{2,})+$/u.test(v), 'Lütfen adınızı ve soyadınızı yazın (ör. Ayşe Yılmaz).'],
+    phone: [(v) => normPhone(v) !== null, 'Geçerli bir cep telefonu yazın (ör. 0544 372 64 46).'],
+    city: [(v) => /^[\p{L} .'’-]{2,40}$/u.test(v) && /\p{L}{2}/u.test(v), 'Lütfen şehrinizi yazın.'],
+    address: [(v) => v.length >= 10 && /\p{L}{3}/u.test(v), 'Lütfen mahalle, sokak ve kapı numarasıyla açık adresinizi yazın.'],
+  };
+  const checkField = (key) => {
+    const [ok, msg] = RULES[key];
+    const valid = ok(clean(inputs[key].value));
+    showError(`e-${key}`, valid ? '' : msg, inputs[key]);
+    return valid;
+  };
+  // Hata varsa kullanıcı düzelttikçe mesaj kalkar
+  Object.keys(inputs).forEach((key) => inputs[key].addEventListener('input', () => {
+    if (inputs[key].getAttribute('aria-invalid') === 'true') checkField(key);
+  }));
+
+  // Geçerliyse sipariş nesnesini döndürür, değilse ilk hatalı alana odaklanır ve null döner
+  const collectOrder = () => {
     alertEl.textContent = '';
-    const name = field('f-name'), phone = field('f-phone'), city = field('f-city'), address = field('f-address');
     // Fiyatı her zaman sayfadaki güncel fiyattan al (eski sepetlerde eski fiyat kalmış olabilir)
     const cart = readCart().flatMap((l) => {
       const row = rows.find((r) => r.dataset.id === l.id);
-      return row ? [{ ...l, price: Number(row.dataset.price) }] : [];
+      const qty = Math.min(20, Math.floor(Number(l.qty)) || 0);
+      return row && qty > 0 ? [{ ...l, qty, price: Number(row.dataset.price) }] : [];
     });
-    const digits = phone.value.replace(/\D/g, '');
-
-    const nameOk = name.value.trim().length >= 2;
-    const phoneOk = digits.length >= 10 && digits.length <= 13;
-    const cityOk = city.value.trim().length >= 2;
-    const addressOk = address.value.trim().length >= 5;
-    showError('e-name', nameOk ? '' : 'Adınızı ve soyadınızı yazar mısınız?', name);
-    showError('e-phone', phoneOk ? '' : 'Size ulaşabilmemiz için geçerli bir telefon numarası yazar mısınız?', phone);
-    showError('e-city', cityOk ? '' : 'Hangi şehre gönderelim?', city);
-    showError('e-address', addressOk ? '' : 'Teslimat adresini yazar mısınız?', address);
+    const results = Object.keys(inputs).map((key) => [key, checkField(key)]);
     showError('e-products', cart.length ? '' : 'Lütfen en az bir ürün seçin.');
-    if (!nameOk) return name.focus();
-    if (!phoneOk) return phone.focus();
-    if (!cityOk) return city.focus();
-    if (!addressOk) return address.focus();
-    if (!cart.length) return rows[0].querySelector('.step-plus').focus();
-
+    const firstBad = results.find(([, ok]) => !ok);
+    if (firstBad) { inputs[firstBad[0]].focus(); return null; }
+    if (!cart.length) { rows[0].querySelector('.step-plus').focus(); return null; }
     // Honeypot: gerçek kullanıcı bu gizli kutuyu göremez; işaretliyse bot kabul edip göndermiyoruz
-    if (orderForm.elements.botcheck.checked) return;
-
-    const o = {
-      name: name.value.trim(), phone: phone.value.trim(), city: city.value.trim(), address: address.value.trim(),
-      note: field('f-note').value.trim(), cart,
+    if (orderForm.elements.botcheck.checked) return null;
+    return {
+      name: clean(inputs.name.value), phone: normPhone(inputs.phone.value),
+      city: clean(inputs.city.value), address: clean(inputs.address.value),
+      note: field('f-note').value.trim().slice(0, 500), cart,
       lines: cart.map((l) => `${l.name} x${l.qty} = ${fmt(l.price * l.qty)}`),
       total: fmt(cart.reduce((sum, l) => sum + l.price * l.qty, 0)),
     };
+  };
+
+  // İkincil buton: aynı doğrulamadan geçer, siparişi WhatsApp mesajı olarak açar
+  field('order-wa').addEventListener('click', () => {
+    const o = collectOrder();
+    if (o) window.open(waUrl(o), '_blank', 'noopener');
+  });
+
+  orderForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (submitBtn.disabled) return;
+    const o = collectOrder();
+    if (!o) return;
 
     const label = submitBtn.textContent;
     submitBtn.disabled = true;
