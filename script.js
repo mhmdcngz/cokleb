@@ -56,12 +56,13 @@ function initHero() {
     const FAB = 7.4; // fabrika; bitiminde bar sahnesi başlar (kamera yaklaşması burada biter)
     const BAR_AT = 10.6; // tl içinde bar sahnesinin başladığı an
     const STORY_AT = OPEN + INTRO + FAB - BAR_AT; // tl'nin master'daki konumu
+    const SCROLL_PER_UNIT = 40; // 1 animasyon birimi için kaydırma mesafesi (% ekran yüksekliği); büyüdükçe animasyon yavaşlar
     const TOTAL = STORY_AT + 21.4 + SHIFT; // tl'nin uzunluğu: kesit etiketleri (4 × 1.2) + CTA + bekleme
 
     const master = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: hero, start: 'top top', end: `+=${Math.round(400 * TOTAL / 17)}%`, pin: true, scrub: 0.6,
+        trigger: hero, start: 'top top', end: `+=${Math.round(SCROLL_PER_UNIT * TOTAL)}%`, pin: true, scrub: 1,
         anticipatePin: 1, invalidateOnRefresh: true,
       },
     });
