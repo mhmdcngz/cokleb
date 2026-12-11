@@ -28,234 +28,30 @@
 
   <main>
     <section id="hero" class="hero" aria-label="ÇokLeb tanıtım hikâyesi">
-      <h1 class="sr-only">ÇokLeb — Kumda kavrulan gevreklik, çikolatayla gelen çılgınlık.</h1>
+      <div class="sahne" id="sahne">
+        <canvas id="tuval" aria-hidden="true"></canvas>
+        <div class="golge" aria-hidden="true"></div>
 
-      <!-- Paylaşılan SVG tanımları: nohut -->
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <defs>
-          <filter id="grain" x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>
-            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0.9 -0.38" result="g"/>
-            <feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/>
-            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge>
-          </filter>
-          <radialGradient id="chickRaw" cx="36%" cy="30%" r="80%">
-            <stop offset="0" stop-color="#FBF2E0"/><stop offset=".55" stop-color="#F3E6CF"/><stop offset="1" stop-color="#D4BC92"/>
-          </radialGradient>
-          <radialGradient id="chickRoast" cx="36%" cy="30%" r="80%">
-            <stop offset="0" stop-color="#B96A40"/><stop offset=".55" stop-color="#8B4A2B"/><stop offset="1" stop-color="#5A2D17"/>
-          </radialGradient>
-          <path id="chickShape" d="M52 5C61 14 70 11 80 24C94 40 97 62 83 80C71 95 48 98 30 88C12 78 4 56 14 36C22 20 36 16 44 12C47 10 49 7 52 5Z"/>
-          <g id="chickMarks" fill="none" stroke-linecap="round">
-            <path d="M30 40C34 34 40 31 46 30" stroke="#000" stroke-opacity=".14" stroke-width="2"/>
-            <path d="M62 66C68 62 72 56 73 50" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
-            <path d="M24 56C26 64 31 70 38 74" stroke="#000" stroke-opacity=".1" stroke-width="2"/>
-            <path d="M32 26C38 20 46 17 54 17" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
-          </g>
-          <symbol id="chickpea-raw" viewBox="0 0 100 100">
-            <use href="#chickShape" fill="url(#chickRaw)" filter="url(#grain)"/><use href="#chickMarks"/>
-          </symbol>
-          <symbol id="chickpea-roast" viewBox="0 0 100 100">
-            <use href="#chickShape" fill="url(#chickRoast)" filter="url(#grain)"/><use href="#chickMarks"/>
-          </symbol>
-        </defs>
-      </svg>
+        <div class="acilis" data-yazi="acilis">
+          <h1>Çok<span>Leb</span></h1>
+          <p>Kumda kavrulan gevreklik,<br><span>çikolatayla gelen çılgınlık.</span></p>
+          <div class="kaydir" aria-hidden="true">Kaydır<i></i></div>
+        </div>
+        <h2 class="yazi" data-yazi="dusus">Ağın'da her şey bir nohutla başlar.</h2>
+        <h2 class="yazi" data-yazi="kavrulma">Bademli kumunda, tek seferde kavrulur.</h2>
+        <h2 class="yazi" data-yazi="kalip">Çikolatayla buluşur.</h2>
+        <h2 class="yazi" data-yazi="bar">Ve şimdi, ilk kez çikolatanın içinde.</h2>
+        <h2 class="yazi" data-yazi="kesit">Kır, dinle, tat.</h2>
 
-      <!-- Kaydırmaya bağlı animasyonlu sahne -->
-      <div class="hero-anim" id="stage">
-        <div class="scene" id="s1">
-          <div class="s1-inner">
-            <div class="logo-row">
-              <span class="hero-logo"><span class="logo-cok">Çok</span><span class="logo-leb">Leb</span></span>
-              <span class="chick-slot" id="chickSlot"></span>
-            </div>
-            <p class="slogan">Kumda kavrulan gevreklik,<br><span>çikolatayla gelen çılgınlık.</span></p>
-            <div class="cue" aria-hidden="true">
-              <span>Kaydır</span>
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-            </div>
-          </div>
-        </div>
-
-        <div class="cut" id="cut"><img src="images/bar-ic.jpg" alt="Çikolata barın kesiti" data-ph></div>
-        <!-- Kesit etiketleri: #cut overflow:hidden olduğu için aynı konum ve boyutta kardeş katman -->
-        <div class="cut-tags" id="cutTags">
-          <div class="cut-tag" data-side="left" data-anchor="up" style="--x:43.5%; --y:36.5%; --side:left">
-            <i class="cut-ring"></i><i class="cut-dot"></i><i class="cut-line"></i>
-            <div class="cut-card"><div class="cut-card-in"><b class="cut-card-t">Çikolata kabuk</b><span class="cut-card-d">Kırdığın an o sesi duyarsın. İnce, çıtır ve parlak.</span></div></div>
-          </div>
-          <div class="cut-tag" data-side="left" data-anchor="down" style="--x:43%; --y:57%; --side:left">
-            <i class="cut-ring"></i><i class="cut-dot"></i><i class="cut-line"></i>
-            <div class="cut-card"><div class="cut-card-in"><b class="cut-card-t">Leblebi kreması</b><span class="cut-card-d">Kumda kavrulan leblebi ince ince öğütülür; tadı yumuşak, kokusu sıcak.</span></div></div>
-          </div>
-          <div class="cut-tag" data-side="right" data-anchor="up" style="--x:62.5%; --y:44.5%; --side:right">
-            <i class="cut-ring"></i><i class="cut-dot"></i><i class="cut-line"></i>
-            <div class="cut-card"><div class="cut-card-in"><b class="cut-card-t">Karamel</b><span class="cut-card-d">Leblebinin toprak tadına tatlı bir eşlik. Yalnızca ÇokLeb Karamel'de.</span></div></div>
-          </div>
-          <div class="cut-tag" data-side="right" data-anchor="down" style="--x:58.5%; --y:63%; --side:right">
-            <i class="cut-ring"></i><i class="cut-dot"></i><i class="cut-line"></i>
-            <div class="cut-card"><div class="cut-card-in"><b class="cut-card-t">Kavrulmuş leblebi kırıkları</b><span class="cut-card-d">Her ısırıkta küçük bir çıtırtı. Kremanın içinde saklanan sürpriz.</span></div></div>
-          </div>
-        </div>
-        <div class="bar" id="bar">
-          <div class="half half-l" id="halfL"><img src="images/bar-sol.png" alt="" data-ph></div>
-          <div class="half half-r" id="halfR"><img src="images/bar-sag.png" alt="" data-ph></div>
-        </div>
-
-        <div class="chick" id="chick" aria-hidden="true">
-          <svg class="chick-raw" viewBox="0 0 100 100"><use href="#chickpea-raw"/></svg>
-          <svg class="chick-roast" viewBox="0 0 100 100"><use href="#chickpea-roast"/></svg>
-        </div>
-
-        <h2 class="caption" id="c5">Ve şimdi, ilk kez çikolatanın içinde.</h2>
-        <h2 class="caption" id="c7">Kır, dinle, tat.</h2>
-        <a class="btn-cta" id="cta" href="#urunler">Ürünleri Gör</a>
-      </div>
-
-      <!-- Açılış: nohut düşme sahnesi -->
-      <div class="nohut-sahne" id="nohutSahne">
-        <div class="ns-glow" id="nsGlow"></div>
-        <div class="ns-sand" id="nsSand">
-          <svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-            <defs><linearGradient id="nsSandGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8862B"/><stop offset="1" stop-color="#8B4A2B"/></linearGradient></defs>
-            <path d="M0 60C120 50 240 70 360 60S600 50 720 60S960 70 1080 60S1320 50 1440 60V240H0Z" fill="url(#nsSandGrad)"/>
-            <circle cx="671" cy="126" r="3" fill="#2B1A12" fill-opacity="0.22"/><circle cx="1105" cy="112" r="2.5" fill="#2B1A12" fill-opacity="0.4"/><circle cx="447" cy="97" r="1.5" fill="#F3E6CF" fill-opacity="0.3"/><circle cx="151" cy="149" r="1.5" fill="#F3E6CF" fill-opacity="0.22"/><circle cx="1166" cy="119" r="2" fill="#2B1A12" fill-opacity="0.4"/><circle cx="1207" cy="189" r="1.5" fill="#2B1A12" fill-opacity="0.22"/><circle cx="1148" cy="122" r="2.5" fill="#F3E6CF" fill-opacity="0.22"/><circle cx="1115" cy="118" r="3.5" fill="#F3E6CF" fill-opacity="0.4"/><circle cx="1404" cy="134" r="1.5" fill="#2B1A12" fill-opacity="0.3"/><circle cx="207" cy="228" r="1.5" fill="#2B1A12" fill-opacity="0.4"/><circle cx="429" cy="215" r="3.5" fill="#F3E6CF" fill-opacity="0.3"/><circle cx="961" cy="204" r="2.5" fill="#F3E6CF" fill-opacity="0.22"/><circle cx="376" cy="150" r="1.5" fill="#F3E6CF" fill-opacity="0.4"/><circle cx="1021" cy="175" r="3" fill="#F3E6CF" fill-opacity="0.4"/><circle cx="157" cy="118" r="3.5" fill="#F3E6CF" fill-opacity="0.22"/><circle cx="708" cy="126" r="3" fill="#F3E6CF" fill-opacity="0.22"/><circle cx="1376" cy="107" r="3.5" fill="#F3E6CF" fill-opacity="0.3"/><circle cx="1431" cy="177" r="3.5" fill="#F3E6CF" fill-opacity="0.4"/><circle cx="942" cy="105" r="1.5" fill="#F3E6CF" fill-opacity="0.3"/><circle cx="1368" cy="104" r="1.5" fill="#F3E6CF" fill-opacity="0.4"/><circle cx="1191" cy="202" r="2.5" fill="#F3E6CF" fill-opacity="0.4"/><circle cx="718" cy="93" r="3" fill="#F3E6CF" fill-opacity="0.22"/><circle cx="1259" cy="117" r="3" fill="#2B1A12" fill-opacity="0.22"/><circle cx="596" cy="121" r="2" fill="#F3E6CF" fill-opacity="0.3"/><circle cx="1024" cy="108" r="2" fill="#F3E6CF" fill-opacity="0.3"/><circle cx="1133" cy="159" r="2" fill="#F3E6CF" fill-opacity="0.4"/><circle cx="578" cy="194" r="2.5" fill="#F3E6CF" fill-opacity="0.22"/><circle cx="317" cy="109" r="2" fill="#2B1A12" fill-opacity="0.22"/><circle cx="1356" cy="147" r="1.5" fill="#F3E6CF" fill-opacity="0.4"/><circle cx="381" cy="155" r="2.5" fill="#2B1A12" fill-opacity="0.22"/><circle cx="866" cy="224" r="2.5" fill="#F3E6CF" fill-opacity="0.22"/><circle cx="1422" cy="219" r="3.5" fill="#2B1A12" fill-opacity="0.3"/><circle cx="1401" cy="231" r="3" fill="#F3E6CF" fill-opacity="0.3"/><circle cx="815" cy="114" r="3" fill="#F3E6CF" fill-opacity="0.22"/><circle cx="398" cy="105" r="2" fill="#F3E6CF" fill-opacity="0.22"/><circle cx="233" cy="175" r="3.5" fill="#2B1A12" fill-opacity="0.22"/>
-          </svg>
-        </div>
-        <div class="ns-text">
-          <h2 id="nt1">Ağın'da her şey bir nohutla başlar.</h2>
-          <h2 id="nt2" class="ns-t2">Bademli kumunda, tek seferde kavrulur.</h2>
-        </div>
-        <div class="ns-chicks">
-          <div class="ns-chick" style="--s:44;--fx:8%;--fm:10%">
-            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g><path class="ns-body" d="M52 5C61 14 70 11 80 24C94 40 97 62 83 80C71 95 48 98 30 88C12 78 4 56 14 36C22 20 36 16 44 12C47 10 49 7 52 5Z" fill="#E9D3A6" stroke="#2B1A12" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M44 14C36 36 38 60 50 90" fill="none" stroke="#2B1A12" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><ellipse cx="34" cy="30" rx="8" ry="4.5" fill="#fff" fill-opacity=".7" transform="rotate(-35 34 30)"/></g></svg>
-          </div>
-          <div class="ns-chick" style="--s:52;--fx:20%;--fm:26%">
-            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="translate(100 0) scale(-1 1)"><path class="ns-body" d="M52 5C61 14 70 11 80 24C94 40 97 62 83 80C71 95 48 98 30 88C12 78 4 56 14 36C22 20 36 16 44 12C47 10 49 7 52 5Z" fill="#E9D3A6" stroke="#2B1A12" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M44 14C36 36 38 60 50 90" fill="none" stroke="#2B1A12" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><ellipse cx="34" cy="30" rx="8" ry="4.5" fill="#fff" fill-opacity=".7" transform="rotate(-35 34 30)"/></g></svg>
-          </div>
-          <div class="ns-chick" style="--s:38;--fx:31%;--fm:42%">
-            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g><path class="ns-body" d="M52 5C61 14 70 11 80 24C94 40 97 62 83 80C71 95 48 98 30 88C12 78 4 56 14 36C22 20 36 16 44 12C47 10 49 7 52 5Z" fill="#E9D3A6" stroke="#2B1A12" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M44 14C36 36 38 60 50 90" fill="none" stroke="#2B1A12" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><ellipse cx="34" cy="30" rx="8" ry="4.5" fill="#fff" fill-opacity=".7" transform="rotate(-35 34 30)"/></g></svg>
-          </div>
-          <div class="ns-chick" style="--s:56;--fx:42%;--fm:58%">
-            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="translate(100 0) scale(-1 1)"><path class="ns-body" d="M52 5C61 14 70 11 80 24C94 40 97 62 83 80C71 95 48 98 30 88C12 78 4 56 14 36C22 20 36 16 44 12C47 10 49 7 52 5Z" fill="#E9D3A6" stroke="#2B1A12" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M44 14C36 36 38 60 50 90" fill="none" stroke="#2B1A12" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><ellipse cx="34" cy="30" rx="8" ry="4.5" fill="#fff" fill-opacity=".7" transform="rotate(-35 34 30)"/></g></svg>
-          </div>
-          <div class="ns-chick" style="--s:42;--fx:52%;--fm:74%">
-            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g><path class="ns-body" d="M52 5C61 14 70 11 80 24C94 40 97 62 83 80C71 95 48 98 30 88C12 78 4 56 14 36C22 20 36 16 44 12C47 10 49 7 52 5Z" fill="#E9D3A6" stroke="#2B1A12" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M44 14C36 36 38 60 50 90" fill="none" stroke="#2B1A12" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><ellipse cx="34" cy="30" rx="8" ry="4.5" fill="#fff" fill-opacity=".7" transform="rotate(-35 34 30)"/></g></svg>
-          </div>
-          <div class="ns-chick" style="--s:48;--fx:62%;--fm:90%">
-            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="translate(100 0) scale(-1 1)"><path class="ns-body" d="M52 5C61 14 70 11 80 24C94 40 97 62 83 80C71 95 48 98 30 88C12 78 4 56 14 36C22 20 36 16 44 12C47 10 49 7 52 5Z" fill="#E9D3A6" stroke="#2B1A12" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M44 14C36 36 38 60 50 90" fill="none" stroke="#2B1A12" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><ellipse cx="34" cy="30" rx="8" ry="4.5" fill="#fff" fill-opacity=".7" transform="rotate(-35 34 30)"/></g></svg>
-          </div>
-          <div class="ns-chick" style="--s:36;--fx:72%">
-            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g><path class="ns-body" d="M52 5C61 14 70 11 80 24C94 40 97 62 83 80C71 95 48 98 30 88C12 78 4 56 14 36C22 20 36 16 44 12C47 10 49 7 52 5Z" fill="#E9D3A6" stroke="#2B1A12" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M44 14C36 36 38 60 50 90" fill="none" stroke="#2B1A12" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><ellipse cx="34" cy="30" rx="8" ry="4.5" fill="#fff" fill-opacity=".7" transform="rotate(-35 34 30)"/></g></svg>
-          </div>
-          <div class="ns-chick" style="--s:54;--fx:83%">
-            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="translate(100 0) scale(-1 1)"><path class="ns-body" d="M52 5C61 14 70 11 80 24C94 40 97 62 83 80C71 95 48 98 30 88C12 78 4 56 14 36C22 20 36 16 44 12C47 10 49 7 52 5Z" fill="#E9D3A6" stroke="#2B1A12" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M44 14C36 36 38 60 50 90" fill="none" stroke="#2B1A12" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><ellipse cx="34" cy="30" rx="8" ry="4.5" fill="#fff" fill-opacity=".7" transform="rotate(-35 34 30)"/></g></svg>
-          </div>
-          <div class="ns-chick" style="--s:46;--fx:93%">
-            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g><path class="ns-body" d="M52 5C61 14 70 11 80 24C94 40 97 62 83 80C71 95 48 98 30 88C12 78 4 56 14 36C22 20 36 16 44 12C47 10 49 7 52 5Z" fill="#E9D3A6" stroke="#2B1A12" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M44 14C36 36 38 60 50 90" fill="none" stroke="#2B1A12" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><ellipse cx="34" cy="30" rx="8" ry="4.5" fill="#fff" fill-opacity=".7" transform="rotate(-35 34 30)"/></g></svg>
-          </div>
-        </div>
-        <div class="ns-smokes">
-          <div class="ns-smoke"><svg viewBox="0 0 24 70" aria-hidden="true" focusable="false"><path d="M12 68C4 56 20 46 12 34C5 24 18 14 12 2" fill="none" stroke="#F3E6CF" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-          <div class="ns-smoke"><svg viewBox="0 0 24 70" aria-hidden="true" focusable="false"><path d="M12 68C4 56 20 46 12 34C5 24 18 14 12 2" fill="none" stroke="#F3E6CF" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-          <div class="ns-smoke"><svg viewBox="0 0 24 70" aria-hidden="true" focusable="false"><path d="M12 68C4 56 20 46 12 34C5 24 18 14 12 2" fill="none" stroke="#F3E6CF" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-          <div class="ns-smoke"><svg viewBox="0 0 24 70" aria-hidden="true" focusable="false"><path d="M12 68C4 56 20 46 12 34C5 24 18 14 12 2" fill="none" stroke="#F3E6CF" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-        </div>
-        <div class="ns-grains" id="nsGrains" aria-hidden="true"></div>
-      </div>
-
-      <!-- Fabrika geçişi: kavrulan leblebiler makineye girer, çikolata bar çıkar -->
-      <div class="fabrika" id="fabrika">
-        <div class="fb-belt" id="fbBelt">
-          <svg viewBox="0 0 2400 70" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-            <defs>
-              <pattern id="fbStripe" width="40" height="14" patternUnits="userSpaceOnUse"><rect width="40" height="14" fill="#8B4A2B"/><rect x="18" width="4" height="14" fill="#2B1A12" fill-opacity=".45"/></pattern>
-              <clipPath id="fbSurf"><rect x="0" y="8" width="2400" height="14" rx="7"/></clipPath>
-            </defs>
-            <rect x="0" y="14" width="2400" height="40" rx="20" fill="#5A3420" stroke="#2B1A12" stroke-width="3"/>
-            <g class="fb-wheel"><circle cx="300" cy="46" r="14" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/><path d="M286 46H314M300 32V60" stroke="#2B1A12" stroke-width="2.5"/><circle cx="300" cy="46" r="3.5" fill="#2B1A12"/></g><g class="fb-wheel"><circle cx="480" cy="46" r="14" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/><path d="M466 46H494M480 32V60" stroke="#2B1A12" stroke-width="2.5"/><circle cx="480" cy="46" r="3.5" fill="#2B1A12"/></g><g class="fb-wheel"><circle cx="660" cy="46" r="14" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/><path d="M646 46H674M660 32V60" stroke="#2B1A12" stroke-width="2.5"/><circle cx="660" cy="46" r="3.5" fill="#2B1A12"/></g><g class="fb-wheel"><circle cx="840" cy="46" r="14" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/><path d="M826 46H854M840 32V60" stroke="#2B1A12" stroke-width="2.5"/><circle cx="840" cy="46" r="3.5" fill="#2B1A12"/></g><g class="fb-wheel"><circle cx="1020" cy="46" r="14" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/><path d="M1006 46H1034M1020 32V60" stroke="#2B1A12" stroke-width="2.5"/><circle cx="1020" cy="46" r="3.5" fill="#2B1A12"/></g><g class="fb-wheel"><circle cx="1200" cy="46" r="14" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/><path d="M1186 46H1214M1200 32V60" stroke="#2B1A12" stroke-width="2.5"/><circle cx="1200" cy="46" r="3.5" fill="#2B1A12"/></g><g class="fb-wheel"><circle cx="1380" cy="46" r="14" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/><path d="M1366 46H1394M1380 32V60" stroke="#2B1A12" stroke-width="2.5"/><circle cx="1380" cy="46" r="3.5" fill="#2B1A12"/></g><g class="fb-wheel"><circle cx="1560" cy="46" r="14" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/><path d="M1546 46H1574M1560 32V60" stroke="#2B1A12" stroke-width="2.5"/><circle cx="1560" cy="46" r="3.5" fill="#2B1A12"/></g><g class="fb-wheel"><circle cx="1740" cy="46" r="14" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/><path d="M1726 46H1754M1740 32V60" stroke="#2B1A12" stroke-width="2.5"/><circle cx="1740" cy="46" r="3.5" fill="#2B1A12"/></g><g class="fb-wheel"><circle cx="1920" cy="46" r="14" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/><path d="M1906 46H1934M1920 32V60" stroke="#2B1A12" stroke-width="2.5"/><circle cx="1920" cy="46" r="3.5" fill="#2B1A12"/></g><g class="fb-wheel"><circle cx="2100" cy="46" r="14" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/><path d="M2086 46H2114M2100 32V60" stroke="#2B1A12" stroke-width="2.5"/><circle cx="2100" cy="46" r="3.5" fill="#2B1A12"/></g>
-            <g clip-path="url(#fbSurf)"><g id="fbStripes"><rect x="-80" y="8" width="2560" height="14" fill="url(#fbStripe)"/></g></g>
-            <rect x="0" y="8" width="2400" height="14" rx="7" fill="none" stroke="#2B1A12" stroke-width="2"/>
-          </svg>
-        </div>
-        <div class="fb-machine" id="fbMachine">
-          <svg viewBox="0 0 280 250" aria-hidden="true" focusable="false">
-            <g fill="#F3E6CF" fill-opacity=".55"><g class="fb-puff"><circle cx="59" cy="22" r="9"/><circle cx="51" cy="26" r="7"/><circle cx="67" cy="25" r="7"/></g><g class="fb-puff"><circle cx="221" cy="32" r="9"/><circle cx="213" cy="36" r="7"/><circle cx="229" cy="35" r="7"/></g><g class="fb-puff"><circle cx="59" cy="22" r="9"/><circle cx="51" cy="26" r="7"/><circle cx="67" cy="25" r="7"/></g><g class="fb-puff"><circle cx="221" cy="32" r="9"/><circle cx="213" cy="36" r="7"/><circle cx="229" cy="35" r="7"/></g></g>
-            <rect x="46" y="36" width="26" height="48" rx="4" fill="#5A3420" stroke="#2B1A12" stroke-width="3"/>
-            <rect x="42" y="30" width="34" height="10" rx="3" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/>
-            <rect x="208" y="46" width="26" height="38" rx="4" fill="#5A3420" stroke="#2B1A12" stroke-width="3"/>
-            <rect x="204" y="40" width="34" height="10" rx="3" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2.5"/>
-            <rect x="112" y="54" width="6" height="28" fill="#8B4A2B"/><rect x="162" y="54" width="6" height="28" fill="#8B4A2B"/>
-            <rect x="92" y="22" width="96" height="36" rx="10" fill="#5A3420" stroke="#8B4A2B" stroke-width="2.5"/>
-            <text x="140" y="47" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="20"><tspan fill="#F3E6CF">Çok</tspan><tspan fill="#C8862B">Leb</tspan></text>
-            <rect x="30" y="80" width="220" height="150" rx="20" fill="#5A3420" stroke="#2B1A12" stroke-width="3.5"/>
-            <path d="M52 90H228" stroke="#8B4A2B" stroke-width="3" stroke-linecap="round"/>
-            <g fill="#2B1A12"><circle cx="48" cy="100" r="3"/><circle cx="232" cy="100" r="3"/><circle cx="110" cy="214" r="3"/><circle cx="170" cy="214" r="3"/></g>
-            <path d="M30 232V184C30 168 42 158 56 158C70 158 82 168 82 184V232Z" fill="#2B1A12"/>
-            <path d="M250 232V184C250 168 238 158 224 158C210 158 198 168 198 184V232Z" fill="#2B1A12"/>
-            <defs><clipPath id="fbWin"><circle cx="140" cy="150" r="29"/></clipPath></defs>
-            <circle cx="140" cy="150" r="36" fill="#2B1A12"/>
-            <circle id="fbLight" cx="140" cy="150" r="29" fill="#C8862B"/>
-            <g clip-path="url(#fbWin)"><g id="fbSpiral" fill="none" stroke-linecap="round">
-              <path d="M141.5 150.0 L141.8 150.3 L142.1 150.8 L142.3 151.3 L142.3 151.9 L142.2 152.6 L141.9 153.2 L141.4 153.9 L140.8 154.4 L140.0 154.9 L139.1 155.2 L138.1 155.3 L137.0 155.2 L135.9 154.9 L134.8 154.3 L133.8 153.6 L133.0 152.6 L132.2 151.4 L131.8 150.0 L131.5 148.5 L131.5 146.9 L131.9 145.3 L132.5 143.7 L133.5 142.2 L134.8 140.9 L136.3 139.8 L138.0 138.9 L140.0 138.4 L142.1 138.2 L144.2 138.4 L146.4 139.0 L148.4 139.9 L150.3 141.3 L152.0 143.1 L153.4 145.1 L154.4 147.5 L155.0 150.0 L155.1 152.7 L154.8 155.4 L154.0 158.1 L152.6 160.6 L150.8 162.9 L148.6 164.9 L146.0 166.6 L143.1 167.7 L140.0 168.4 L136.7 168.5 L133.5 168.0 L130.3 166.9 L127.2 165.2 L124.5 163.0 L122.1 160.3 L120.3 157.2 L118.9 153.7 L118.2 150.0 L118.2 146.2 L118.9 142.3 L120.2 138.6 L122.2 135.1 L124.8 131.9 L128.0 129.2 L131.7 127.1 L135.7 125.6 L140.0 124.9 L144.4 124.9 L148.8 125.7 L153.1 127.3 L157.1 129.6 L160.7 132.6 L163.7 136.3 L166.1 140.5 L167.7 145.1 L168.5 150.0" stroke="#5A3420" stroke-width="4.5"/>
-              <path d="M138.5 150.0 L138.2 149.7 L137.9 149.2 L137.7 148.7 L137.7 148.1 L137.8 147.4 L138.1 146.8 L138.6 146.1 L139.2 145.6 L140.0 145.1 L140.9 144.8 L141.9 144.7 L143.0 144.8 L144.1 145.1 L145.2 145.7 L146.2 146.4 L147.0 147.4 L147.8 148.6 L148.2 150.0 L148.5 151.5 L148.5 153.1 L148.1 154.7 L147.5 156.3 L146.5 157.8 L145.2 159.1 L143.7 160.2 L142.0 161.1 L140.0 161.6 L137.9 161.8 L135.8 161.6 L133.6 161.0 L131.6 160.1 L129.7 158.7 L128.0 156.9 L126.6 154.9 L125.6 152.5 L125.0 150.0 L124.9 147.3 L125.2 144.6 L126.0 141.9 L127.4 139.4 L129.2 137.1 L131.4 135.1 L134.0 133.4 L136.9 132.3 L140.0 131.6 L143.3 131.5 L146.5 132.0 L149.7 133.1 L152.8 134.8 L155.5 137.0 L157.9 139.7 L159.7 142.8 L161.1 146.3 L161.8 150.0 L161.8 153.8 L161.1 157.7 L159.8 161.4 L157.8 164.9 L155.2 168.1 L152.0 170.8 L148.3 172.9 L144.3 174.4 L140.0 175.1 L135.6 175.1 L131.2 174.3 L126.9 172.7 L122.9 170.4 L119.3 167.4 L116.3 163.7 L113.9 159.5 L112.3 154.9 L111.5 150.0" stroke="#F3D08A" stroke-width="4"/>
-            </g></g>
-            <circle cx="140" cy="150" r="33" fill="none" stroke="#8B4A2B" stroke-width="3"/>
-            <path d="M120 136A24 24 0 0 1 134 126" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
-            <g id="fbGearL"><path d="M47.7 114.9 L53.9 115.9 L53.9 120.1 L47.7 121.1 L46.2 125.9 L50.6 130.4 L48.1 133.7 L42.5 130.9 L38.5 133.9 L39.4 140.1 L35.4 141.4 L32.5 135.8 L27.5 135.8 L24.6 141.4 L20.6 140.1 L21.5 133.9 L17.5 130.9 L11.9 133.7 L9.4 130.4 L13.8 125.9 L12.3 121.1 L6.1 120.1 L6.1 115.9 L12.3 114.9 L13.8 110.1 L9.4 105.6 L11.9 102.3 L17.5 105.1 L21.5 102.1 L20.6 95.9 L24.6 94.6 L27.5 100.2 L32.5 100.2 L35.4 94.6 L39.4 95.9 L38.5 102.1 L42.5 105.1 L48.1 102.3 L50.6 105.6 L46.2 110.1Z" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="118" r="6" fill="#2B1A12"/></g>
-            <g id="fbGearR"><path d="M267.7 114.9 L273.9 115.9 L273.9 120.1 L267.7 121.1 L266.2 125.9 L270.6 130.4 L268.1 133.7 L262.5 130.9 L258.5 133.9 L259.4 140.1 L255.4 141.4 L252.5 135.8 L247.5 135.8 L244.6 141.4 L240.6 140.1 L241.5 133.9 L237.5 130.9 L231.9 133.7 L229.4 130.4 L233.8 125.9 L232.3 121.1 L226.1 120.1 L226.1 115.9 L232.3 114.9 L233.8 110.1 L229.4 105.6 L231.9 102.3 L237.5 105.1 L241.5 102.1 L240.6 95.9 L244.6 94.6 L247.5 100.2 L252.5 100.2 L255.4 94.6 L259.4 95.9 L258.5 102.1 L262.5 105.1 L268.1 102.3 L270.6 105.6 L266.2 110.1Z" fill="#8B4A2B" stroke="#2B1A12" stroke-width="2" stroke-linejoin="round"/><circle cx="250" cy="118" r="6" fill="#2B1A12"/></g>
-          </svg>
-        </div>
-        <div class="fb-exit" id="fbExit">
-          <div class="fb-bar" id="fbBar">
-            <svg viewBox="0 0 1071 332" aria-hidden="true" focusable="false">
-              <rect x="8" y="20" width="1055" height="300" rx="28" fill="#5A3420" stroke="#2B1A12" stroke-width="6"/>
-              <rect x="30" y="36" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M44 46H168" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="200" y="36" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M214 46H338" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="370" y="36" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M384 46H508" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="540" y="36" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M554 46H678" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="710" y="36" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M724 46H848" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="880" y="36" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M894 46H1018" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="30" y="128" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M44 138H168" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="200" y="128" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M214 138H338" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="370" y="128" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M384 138H508" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="540" y="128" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M554 138H678" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="710" y="128" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M724 138H848" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="880" y="128" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M894 138H1018" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="30" y="220" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M44 230H168" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="200" y="220" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M214 230H338" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="370" y="220" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M384 230H508" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="540" y="220" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M554 230H678" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="710" y="220" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M724 230H848" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/><rect x="880" y="220" width="152" height="80" rx="12" fill="#6b3f27" stroke="#2B1A12" stroke-width="4"/><path d="M894 230H1018" stroke="#8B4A2B" stroke-width="4" stroke-linecap="round"/>
-              <defs>
-                <linearGradient id="fbShineG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-                <clipPath id="fbBarClip"><rect x="8" y="20" width="1055" height="300" rx="28"/></clipPath>
-              </defs>
-              <g clip-path="url(#fbBarClip)"><g transform="skewX(-18)"><rect id="fbShine" x="-120" y="0" width="110" height="340" fill="url(#fbShineG)" opacity="0"/></g></g>
-            </svg>
-          </div>
-        </div>
-        <h2 class="fb-text" id="nt3">Çikolatayla buluşur.</h2>
-      </div>
-
-      <!-- Hareketi azalt: sahnelerin statik hali -->
-      <div class="hero-static">
-        <div class="sblock">
-          <div class="hero-logo"><span class="logo-cok">Çok</span><span class="logo-leb">Leb</span></div>
-          <svg class="chick-s" viewBox="0 0 100 100" aria-hidden="true"><use href="#chickpea-raw"/></svg>
-          <p class="slogan">Kumda kavrulan gevreklik,<br><span>çikolatayla gelen çılgınlık.</span></p>
-        </div>
-        <div class="sblock">
-          <div class="bar-s">
-            <div class="half half-l"><img src="images/bar-sol.png" alt="" data-ph></div>
-            <div class="half half-r"><img src="images/bar-sag.png" alt="" data-ph></div>
-          </div>
-          <h2 class="caption-s">Ve şimdi, ilk kez çikolatanın içinde.</h2>
-        </div>
-        <div class="sblock">
-          <div class="cut-s-wrap">
-            <div class="cut-s"><img src="images/bar-ic.jpg" alt="Çikolata barın kesiti" data-ph></div>
-            <div class="cut-tags">
-              <div class="cut-tag" style="--x:43.5%; --y:36.5%; --side:left"><i class="cut-dot"></i></div>
-              <div class="cut-tag" style="--x:43%; --y:57%; --side:left"><i class="cut-dot"></i></div>
-              <div class="cut-tag" style="--x:62.5%; --y:44.5%; --side:right"><i class="cut-dot"></i></div>
-              <div class="cut-tag" style="--x:58.5%; --y:63%; --side:right"><i class="cut-dot"></i></div>
-            </div>
-          </div>
-          <div class="cut-cards-s">
-            <div class="cut-card-in"><b class="cut-card-t">Çikolata kabuk</b><span class="cut-card-d">Kırdığın an o sesi duyarsın. İnce, çıtır ve parlak.</span></div>
-            <div class="cut-card-in"><b class="cut-card-t">Leblebi kreması</b><span class="cut-card-d">Kumda kavrulan leblebi ince ince öğütülür; tadı yumuşak, kokusu sıcak.</span></div>
-            <div class="cut-card-in"><b class="cut-card-t">Karamel</b><span class="cut-card-d">Leblebinin toprak tadına tatlı bir eşlik. Yalnızca ÇokLeb Karamel'de.</span></div>
-            <div class="cut-card-in"><b class="cut-card-t">Kavrulmuş leblebi kırıkları</b><span class="cut-card-d">Her ısırıkta küçük bir çıtırtı. Kremanın içinde saklanan sürpriz.</span></div>
-          </div>
-          </div>
-          <h2 class="caption-s">Kır, dinle, tat.</h2>
-          <a class="btn-cta btn-cta-s" href="#urunler">Ürünleri Gör</a>
-        </div>
+        <!-- data-x / data-y: işaret noktasının kesit karesindeki yeri (%) -->
+        <svg class="cizgiler" id="cizgiler" aria-hidden="true"></svg>
+        <ul class="etiketler" id="etiketler">
+          <li data-x="43.5" data-y="36.5" data-yer="sol-ust"><b>Çikolata kabuk</b><span>Kırdığın an o sesi duyarsın. İnce, çıtır ve parlak.</span></li>
+          <li data-x="43" data-y="57" data-yer="sol-alt"><b>Leblebi kreması</b><span>Kumda kavrulan leblebi ince ince öğütülür; tadı yumuşak, kokusu sıcak.</span></li>
+          <li data-x="62.5" data-y="44.5" data-yer="sag-ust"><b>Karamel</b><span>Leblebinin toprak tadına tatlı bir eşlik. Yalnızca ÇokLeb Karamel'de.</span></li>
+          <li data-x="58.5" data-y="63" data-yer="sag-alt"><b>Kavrulmuş leblebi kırıkları</b><span>Her ısırıkta küçük bir çıtırtı. Kremanın içinde saklanan sürpriz.</span></li>
+        </ul>
+        <a class="btn-cta" data-yazi="cta" href="#urunler">Ürünleri Gör</a>
       </div>
     </section>
 
@@ -331,27 +127,6 @@
       <div class="order-inner">
         <h2 class="order-title">Bir tane al, gerisini sen anlatırsın.</h2>
         <form id="order-form" class="order-form" novalidate>
-          <p class="order-alert" id="order-alert" role="alert"></p>
-          <div class="field">
-            <label for="f-name">Ad Soyad</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="60" required>
-            <p class="field-error" id="e-name" role="alert"></p>
-          </div>
-          <div class="field">
-            <label for="f-phone">Telefon</label>
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" maxlength="17" required>
-            <p class="field-error" id="e-phone" role="alert"></p>
-          </div>
-          <div class="field">
-            <label for="f-city">Şehir</label>
-            <input id="f-city" name="city" type="text" autocomplete="address-level1" maxlength="40" required>
-            <p class="field-error" id="e-city" role="alert"></p>
-          </div>
-          <div class="field">
-            <label for="f-address">Adres</label>
-            <textarea id="f-address" name="address" rows="2" autocomplete="street-address" maxlength="300" required></textarea>
-            <p class="field-error" id="e-address" role="alert"></p>
-          </div>
           <fieldset class="field order-products">
             <legend>Ürünler</legend>
             <div class="order-row" data-id="bitter" data-name="ÇokLeb Bitter" data-price="50">
@@ -382,26 +157,48 @@
           </fieldset>
           <div class="order-total"><span>Toplam</span><strong id="order-total">0 ₺</strong></div>
           <div class="field">
+            <label for="f-name">Ad Soyad</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+            <p class="field-error" id="e-name" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Telefon</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" maxlength="17" required>
+            <p class="field-error" id="e-phone" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-city">Şehir</label>
+            <input id="f-city" name="city" type="text" autocomplete="address-level1" maxlength="40" required>
+            <p class="field-error" id="e-city" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-address">Adres</label>
+            <textarea id="f-address" name="address" rows="2" autocomplete="street-address" maxlength="300" required></textarea>
+            <p class="field-error" id="e-address" role="alert"></p>
+          </div>
+          <div class="field">
             <label for="f-note">Not <small>(isteğe bağlı)</small></label>
             <textarea id="f-note" name="note" rows="3" maxlength="500"></textarea>
           </div>
-          <input type="checkbox" name="botcheck" class="order-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn-submit" id="order-submit">Siparişi Gönder</button>
           <button type="button" class="btn-wa-alt" id="order-wa"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21l1.65-4.8A9 9 0 1 1 8 19.6Z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2Z"/></svg>ya da WhatsApp'tan gönder</button>
-          <p class="order-hint">Demo sitedir; siparişler ekibimize e-posta olarak ulaşır, ödeme alınmaz.</p>
+          <p class="order-hint">Demo sitedir; sipariş ve WhatsApp mesajı gerçekten gönderilmez, ödeme alınmaz.</p>
         </form>
         <div class="order-done" id="order-done" tabindex="-1" hidden>
           <h3 class="order-done-title" id="order-done-title"></h3>
-          <p class="order-done-text">Siparişin bize ulaştı. En kısa sürede seni arayacağız.</p>
+          <p class="order-done-text">Bu bir demo: siparişin gerçekten gönderilmedi, bilgilerin hiçbir yere iletilmedi.</p>
           <ul class="order-done-list" id="order-done-list"></ul>
           <div class="order-total"><span>Toplam</span><strong id="order-done-total"></strong></div>
-          <a class="order-wa-link" id="order-wa-link" href="#" target="_blank" rel="noopener">WhatsApp'tan da yazabilirsin</a>
+          <button type="button" class="btn-add btn-again" id="order-again">Yeni sipariş</button>
         </div>
       </div>
     </section>
   </main>
 
-  <a class="wa-float" href="https://wa.me/905443726446?text=Merhaba%2C%20%C3%87okLeb%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21l1.65-4.8A9 9 0 1 1 8 19.6Z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2Z"/></svg></a>
+  <a class="surum-dugme" id="surum-dugme" href="yarisma.html">Yarışma sürümü</a>
+
+  <button type="button" class="wa-float" aria-label="WhatsApp (demo)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21l1.65-4.8A9 9 0 1 1 8 19.6Z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2Z"/></svg></button>
+  <p class="wa-note" id="wa-note" role="status"></p>
 
   <footer id="footer" class="site-footer">
     <div class="footer-inner">
@@ -414,7 +211,6 @@
           <h2>İletişim</h2>
           <p>Ağın, Elazığ</p>
           <p><a href="mailto:merhaba@cokleb.com">merhaba@cokleb.com</a></p>
-          <p><a href="https://wa.me/905443726446" target="_blank" rel="noopener">WhatsApp: 0544 372 64 46</a></p>
         </div>
         <nav class="footer-nav" aria-label="Alt menü">
           <h2>Menü</h2>
@@ -422,6 +218,7 @@
           <a href="#urunler">Ürünler</a>
           <a href="#neden-biz">Neden Biz</a>
           <a href="#siparis">Sipariş</a>
+          <a href="yarisma.html">Yarışma sürümü</a>
         </nav>
       </div>
       <div class="footer-legal">
@@ -431,8 +228,7 @@
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="hero.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
