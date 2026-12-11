@@ -25,18 +25,21 @@ document.querySelectorAll('a.logo').forEach((a) => a.addEventListener('click', (
   history.replaceState(null, '', location.pathname + location.search);
 }));
 
-// Yarışma sürümü düğmesi yalnız girişte görünür: aşağıda fiyatların ve formun üstünü kapatmasın (alt menüde bağlantısı var)
+// Sabit düğmeler içeriğin üstünü kapatmasın
 if ('IntersectionObserver' in window) {
+  // Yarışma sürümü düğmesi yalnız girişte görünür (alt menüde bağlantısı var). Üst pay: bandın altına inilince de gizli kalsın.
   const versionBtn = document.getElementById('surum-dugme');
-  new IntersectionObserver((es) => versionBtn.classList.toggle('gizli', !es[es.length - 1].isIntersecting))
-    .observe(document.getElementById('hero'));
-}
+  new IntersectionObserver((es) => versionBtn.classList.toggle('gizli', es[es.length - 1].isIntersecting), { rootMargin: '1000000px 0px 0px 0px' })
+    .observe(document.querySelector('.bant'));
 
-// Telefonda WhatsApp düğmesi sipariş bölümünde gizlenir: formdaki + düğmelerinin üstüne geliyordu
-if ('IntersectionObserver' in window) {
+  // WhatsApp düğmesi ürünlerde ve siparişte gizlenir: "Siparişe Ekle" ve + düğmelerinin üstüne geliyor
   const waBtn = document.querySelector('.wa-float');
-  new IntersectionObserver((es) => waBtn.classList.toggle('formda', es[es.length - 1].isIntersecting))
-    .observe(document.getElementById('siparis'));
+  const covered = new Set();
+  const waObserver = new IntersectionObserver((es) => {
+    es.forEach((e) => covered[e.isIntersecting ? 'add' : 'delete'](e.target));
+    waBtn.classList.toggle('formda', covered.size > 0);
+  });
+  ['urunler', 'siparis'].forEach((id) => waObserver.observe(document.getElementById(id)));
 }
 
 // Girişin içinden menüye basılınca bölüme doğrudan atlar; bütün animasyonun içinden kaydırarak geçmez
@@ -45,19 +48,6 @@ document.querySelectorAll('a[href^="#"]:not(.logo)').forEach((a) => a.addEventLi
   document.documentElement.style.scrollBehavior = 'auto';
   setTimeout(() => { document.documentElement.style.scrollBehavior = ''; }, 100);
 }));
-
-// Hikâye: öğeler kaydırınca sırayla belirir
-const revealEls = document.querySelectorAll('.story-title, .story-text, .why-title, .why-item');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('visible');
-      io.unobserve(e.target);
-    });
-  }, { threshold: 0.3, rootMargin: '0px 0px -8% 0px' });
-  revealEls.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
-}
 
 // Ürünler: "Siparişe Ekle" ürünü saklar ve sipariş bölümüne kaydırır (form sonraki adımda bağlanacak)
 const CART_KEY = 'cokleb-cart';
@@ -82,7 +72,7 @@ function addToCart(item) {
 document.querySelectorAll('.btn-add[data-id]').forEach((btn) => {
   btn.addEventListener('click', () => {
     addToCart({ id: btn.dataset.id, name: btn.dataset.name, price: Number(btn.dataset.price) });
-    document.getElementById('siparis').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('siparis').scrollIntoView(); // yumuşaklığı CSS belirler (hareketi azalt ayarına uyar)
   });
 });
 
