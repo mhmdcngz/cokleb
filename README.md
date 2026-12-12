@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/fa44a3bc-127c-4a3d-8ac9-66edd500865f
-
 # ÇokLeb
 
 **Leblebisi çok, lezzeti şok.**
@@ -9,6 +5,8 @@ https://github.com/user-attachments/assets/fa44a3bc-127c-4a3d-8ac9-66edd500865f
 Ağın leblebisini çikolatanın içine taşıyan hayali bir marka için tanıtım sitesi.
 
 🔗 **Canlı site:** https://cokleb.vercel.app
+
+https://github.com/user-attachments/assets/fa44a3bc-127c-4a3d-8ac9-66edd500865f
 
 ## Hikâyesi
 
