@@ -8,16 +8,19 @@
 
   // Zaman çizelgesi, birim: ekran yüksekliği. Kareler bas–son arasında oynar; sahne belirBas'ta belirir, cikis'te kararır.
   const CIZELGE = [
-    { ad: 'dusus', bas: 0.8, son: 2.9, cikis: 2.9 },
-    { ad: 'kavrulma', bas: 2.9, son: 4.7, cikis: 6.3, karar: 0.25 },
-    { ad: 'kalip', bas: 6.4, son: 8.1, cikis: 8.15, karar: 0.2, belirBas: 6.2, belir: 0.25 },
-    { ad: 'kirilma', bas: 8.8, son: 11.3, cikis: 99, belirBas: 8.1, belir: 0.3 },
+    { ad: 'dusus', bas: 0.3, son: 1.7, cikis: 1.7 },
+    { ad: 'kavrulma', bas: 1.7, son: 2.8, cikis: 4.1, karar: 0.25 },
+    { ad: 'kalip', bas: 4.2, son: 5.3, cikis: 5.35, karar: 0.2, belirBas: 4, belir: 0.25 },
+    { ad: 'kirilma', bas: 5.75, son: 7.45, cikis: 99, belirBas: 5.3, belir: 0.3 },
   ];
-  const YAZILAR = { acilis: [-1, 0.75], dusus: [1, 2.7], kavrulma: [3.1, 4.7], secim: [4.95, 6.15], anahtar: [6.35, 99], kalip: [6.45, 7.8], bar: [8.3, 9.3], kesit: [11, 99], cta: [13.8, 99] };
-  const ETIKET_BAS = 11.3, ETIKET_ARA = 0.6, TOPLAM = 14.5, KALIP_ANI = 6.5;
+  const YAZILAR = { acilis: [-1, 0.5], dusus: [0.5, 1.6], kavrulma: [1.8, 2.9], secim: [2.95, 4], anahtar: [4.15, 99], kalip: [4.2, 5.2], bar: [5.5, 6.3], kesit: [7.2, 99], cta: [9.75, 99] };
+  const ETIKET_BAS = 7.45, ETIKET_ARA = 0.55, TOPLAM = 10.3, KALIP_ANI = 4.3;
   const GECIS = 280; // ürün değiştirme geçişi (ms)
   // Dar ekranda görüntü genişliği (ekran genişliğinin katı): önemli nesne kadrajda kalsın
   const DAR_OLCEK = { dusus: 1.34, kavrulma: 1.34, kalip: 1.16, kirilma: 1.08 };
+  // Telefonda görüntü büyür ve biraz aşağı iner; kamera ilk düşen nohuttan ortaya kayar
+  const TELEFON_OLCEK = { ...DAR_OLCEK, dusus: 1.85, kavrulma: 1.85 }, TELEFON_DIKEY = { dusus: 0.6, kavrulma: 0.6, kalip: 0.55 };
+  const NOHUT_SOL = 0.36;
   const BAR_UST = 0.27, BAR_ALT = 0.79; // kesit karesinde barın üst ve alt sınırı
   const KESIT_SOL = 0.335, KESIT_SAG = 0.665; // kesit karesinde iki yarının ortası
 
@@ -33,6 +36,10 @@
   const hero = $('hero'), sahne = $('sahne'), tuval = $('tuval');
   const sinirla = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const klasor = Math.min(screen.width, screen.height) < 600 ? 'mobil' : 'genis';
+  // Telefonda iki karede bir iner (veri yarıya düşer); her sahnenin son karesi korunur
+  const ADIM = klasor === 'mobil' ? 2 : 1;
+  const kareSayisi = (ad) => Math.ceil((SAHNELER[ad] - 1) / ADIM) + 1;
+  const dosyaNo = (ad, i) => Math.min(i * ADIM, SAHNELER[ad] - 1);
   const yol = (anahtar, i) => `${KLASOR}/${klasor}/${anahtar}-${String(i).padStart(3, '0')}.webp`;
   const anahtari = (ad, u) => (URUNLU[ad] ? `${ad}-${u}` : ad);
 
@@ -87,12 +94,12 @@
 
   function baslat() {
     const ctx = tuval.getContext('2d');
-    const PENCERE = klasor === 'mobil' ? 10 : 14; // bellekte çözülmüş tutulan komşu kare sayısı
+    const PENCERE = klasor === 'mobil' ? 6 : 14; // bellekte çözülmüş tutulan komşu kare sayısı
     const kareler = [], ilk = {};
-    Object.entries(SAHNELER).flatMap(([ad, n]) => (URUNLU[ad] ? URUNLER.map((u) => [ad, n, u]) : [[ad, n, null]])).forEach(([ad, n, u]) => {
+    Object.keys(SAHNELER).flatMap((ad) => (URUNLU[ad] ? URUNLER.map((u) => [ad, u]) : [[ad, null]])).forEach(([ad, u]) => {
       const anahtar = anahtari(ad, u);
       ilk[anahtar] = kareler.length;
-      for (let i = 0; i < n; i++) kareler.push({ ad, u, anahtar, i, veri: null, iniyor: false, bmp: null, cozuluyor: false });
+      for (let i = 0; i < kareSayisi(ad); i++) kareler.push({ ad, u, anahtar, i, veri: null, iniyor: false, bmp: null, cozuluyor: false });
     });
 
     let W = 0, H = 0, dar = false, telefon = false, hedef = 0, konum = -1, kirli = true, gorunur = false, dongude = false, tekKart = false, etiketAcik = true, merkezler = [];
@@ -122,8 +129,8 @@
       kareler.forEach((k, no) => {
         if (k.veri || k.iniyor || k.yok >= 3) return;
         const uzaklik = Math.min(100 + no, ...merkezler.filter((m) => m.anahtar === k.anahtar).map((m) => Math.abs(m.i - k.i)));
-        const seyrek = k.i % 8 === 0;
-        if (k.u && k.u !== urun && (!seyrek || hedef < 4)) return; // öbür ürün: yalnız seyrek kareler, en sonda; seçilince kalanı iner
+        const seyrek = k.i % (8 / ADIM) === 0;
+        if (k.u && k.u !== urun && (!seyrek || hedef < 2.3)) return; // öbür ürün: yalnız seyrek kareler, en sonda; seçilince kalanı iner
         if (!yakin[k.ad] && !seyrek) return;
         const puan = (k.u && k.u !== urun ? 5000 : uzaklik <= 4 ? 0 : yakin[k.ad] ? (seyrek ? 1000 : 2000) : 3000) + uzaklik;
         if (puan < enPuan) { en = k; enPuan = puan; }
@@ -135,7 +142,7 @@
         const k = siradaki();
         if (!k) return;
         k.iniyor = true; inen++;
-        getir(yol(k.anahtar, k.i)).then((veri) => { k.veri = veri; hataSayisi = 0; kirli = true; }, (e) => {
+        getir(yol(k.anahtar, dosyaNo(k.ad, k.i))).then((veri) => { k.veri = veri; hataSayisi = 0; kirli = true; }, (e) => {
           if (e.http) k.yok = (k.yok || 0) + 1; // sunucu vermiyorsa üç denemeden sonra bırakır; yerine en yakın kare çizilir
           // Bağlantı sorununda kuyruk bekler ve giderek seyrekleşen aralıklarla yeniden dener
           if (!ara) ara = setTimeout(() => { ara = 0; indir(); }, 1500 * Math.min(++hataSayisi, 6));
@@ -174,16 +181,16 @@
     const tamKare = {}, tamIstendi = {};
     function tamKareHazirla(t) {
       const u = urun;
-      if (!dar || tamIstendi[u] || t < 7.8) return;
+      if (!dar || tamIstendi[u] || t < 5) return;
       tamIstendi[u] = true;
       getir(`${KLASOR}/kesit-${u}.webp`).then((v) => createImageBitmap(v)).then((b) => { tamKare[u] = b; kirli = true; }, () => { setTimeout(() => { tamIstendi[u] = false; }, 5000); });
     }
     // İstenen kare hazır değilse aynı sahnenin hazır olan en yakın karesi
-    function bul(ad, i, u, enUzak = SAHNELER[ad]) {
-      const tam = ad === 'kirilma' && i === SAHNELER.kirilma - 1 && tamKare[u];
+    function bul(ad, i, u, enUzak = kareSayisi(ad)) {
+      const tam = ad === 'kirilma' && i === kareSayisi('kirilma') - 1 && tamKare[u];
       if (tam) return tam;
       for (let d = 0; d < enUzak; d++) for (const j of [i - d, i + d]) {
-        const b = j >= 0 && j < SAHNELER[ad] && kareler[ilk[anahtari(ad, u)] + j].bmp;
+        const b = j >= 0 && j < kareSayisi(ad) && kareler[ilk[anahtari(ad, u)] + j].bmp;
         if (b) return b;
       }
       return null;
@@ -193,15 +200,16 @@
     // telefonda önce sol yarıya bakar, üçüncü etikette sağ yarıya kayar, sonunda geri çekilir.
     const yumusak = (v) => { const p = sinirla(v); return p * p * (3 - 2 * p); };
     function kutu(ad, t) {
-      let g = dar ? W * DAR_OLCEK[ad] : Math.max(W, H * 16 / 9), odak = 0.5;
+      let g = dar ? W * (telefon ? TELEFON_OLCEK : DAR_OLCEK)[ad] : Math.max(W, H * 16 / 9), odak = 0.5;
+      if (telefon && ad === 'dusus') odak = NOHUT_SOL + (0.5 - NOHUT_SOL) * yumusak((t - 0.6) / 1.1);
       if (dar && ad === 'kirilma') {
         const yakin = Math.max(g, Math.min(W * (telefon ? 2.4 : 1.4), H * (telefon ? 0.62 : 0.78) * 16 / 9));
-        const p = yumusak((t - 9.2) / 2), geri = telefon ? yumusak((t - YAZILAR.cta[0] + 0.15) / 0.45) : 0;
+        const p = yumusak((t - 6.05) / 1.4), geri = telefon ? yumusak((t - YAZILAR.cta[0] + 0.15) / 0.45) : 0;
         g += (yakin - g) * p * (1 - 0.75 * geri);
         if (telefon) odak += (KESIT_SOL + (KESIT_SAG - KESIT_SOL) * yumusak((t - ETIKET_BAS - 2 * ETIKET_ARA + 0.3) / 0.4) - 0.5) * p * (1 - geri);
       }
       const yuk = g * 9 / 16;
-      return { x: sinirla(W / 2 - odak * g, W - g, 0), y: (H - yuk) / 2, g, yuk };
+      return { x: sinirla(W / 2 - odak * g, W - g, 0), y: (H - yuk) * ((telefon && TELEFON_DIKEY[ad]) || 0.5), g, yuk };
     }
     function ciz(ad, kare, alfa, t, u = urun) {
       const g = bul(ad, kare, u); if (!g) return;
@@ -256,10 +264,11 @@
 
     const yazilar = Object.entries(YAZILAR).map(([ad, [a, b]]) => ({ el: sahne.querySelector(`[data-yazi="${ad}"]`), a, b }));
     function goster(t) {
-      ctx.fillStyle = '#0d0806'; ctx.fillRect(0, 0, W, H);
+      if (t < 0.5 && !bul('dusus', 0, urun)) ctx.clearRect(0, 0, W, H); // ilk kare inene kadar CSS'teki zemin görünür
+      else { ctx.fillStyle = '#0d0806'; ctx.fillRect(0, 0, W, H); }
       const cizilecek = []; merkezler = [];
       CIZELGE.forEach((s, no) => {
-        const girisi = s.belirBas ?? s.bas, n = SAHNELER[s.ad];
+        const girisi = s.belirBas ?? s.bas, n = kareSayisi(s.ad);
         const kare = Math.round(sinirla((t - s.bas) / (s.son - s.bas)) * (n - 1));
         if ((no === 0 || t > girisi - 0.6) && t < s.cikis + 0.4) [urun, URUNLU[s.ad] && eski].forEach((u) => u && merkezler.push({ anahtar: anahtari(s.ad, u), i: kare, r: u === eski ? 1 : PENCERE }));
         if ((no === 0 || t >= girisi) && t <= s.cikis) cizilecek.push([s.ad, kare, Math.min(s.belir ? sinirla((t - girisi) / s.belir) : 1, s.karar ? sinirla((s.cikis - t) / s.karar) : 1)]);

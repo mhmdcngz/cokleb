@@ -27,7 +27,7 @@ Animasyon, kütüphane kullanmadan yaklaşık 670 WebP kareyle yapıldı.
 
 - **Akıcılık:** Kareler `fetch` ile indirilir, `createImageBitmap` ile ana iş parçacığını kilitlemeden çözülür.
 - **Bellek:** Yalnız o an bakılan karelerin çevresi çözülmüş tutulur; uzaktaki kareler bellekten bırakılır. Giriş ekrandan çıkınca (`IntersectionObserver`) döngü durur.
-- **Mobil:** Dar ekranlarda ayrı, daha hafif kare seti yüklenir; çizim yoğunluğu `devicePixelRatio` ile en çok 2x'e sınırlanır.
+- **Mobil:** Telefonda ayrı, daha hafif kare seti yüklenir ve iki karede bir kullanılır; çizim yoğunluğu `devicePixelRatio` ile en çok 2x'e sınırlanır.
 - **Erişilebilirlik:** Hareketi azalt ayarında ya da veri tasarrufu modunda animasyon yerine her sahne tek kareyle gösterilir.
 - **Ağ:** İnemeyen kareler giderek seyrekleşen aralıklarla yeniden denenir. Kareler Vercel'de bir yıl önbelleğe alınır; klasör sürümlü (`kareler/v1`) olduğu için değiştiğinde eskisi kullanılmaz.
 

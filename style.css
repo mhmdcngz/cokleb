@@ -75,19 +75,23 @@ button { font-family: inherit; }
 .hero { --svh: 1vh; --koyu: #0d0806; position: relative; background: var(--koyu); color: var(--krem); }
 @supports (height: 1svh) { .hero { --svh: 1svh; } }
 .sahne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* İlk kare: hero.js çizene kadar açılış siyah kalmasın. Ölçüler hero.js'teki kadrajla aynı. */
+.sahne { background: url("kareler/v1/genis/dusus-000.webp") 50% 50% / cover no-repeat; }
+@media (max-aspect-ratio: 115/100) { .sahne { background: linear-gradient(#0d0806, transparent 22%, transparent 78%, #0d0806) 50% 50% / 134vw 75.4vw no-repeat, url("kareler/v1/genis/dusus-000.webp") 50% 50% / 134vw 75.4vw no-repeat; } }
+@media (max-aspect-ratio: 115/100) and (max-width: 699px) { .sahne { background: linear-gradient(#0d0806, transparent 22%, transparent 78%, #0d0806) 19.5% 60% / 185vw 104.1vw no-repeat, url("kareler/v1/mobil/dusus-000.webp") 19.5% 60% / 185vw 104.1vw no-repeat; } }
 #tuval { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .golge { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(13, 8, 6, 0.72) 0, rgba(13, 8, 6, 0.35) 24%, transparent 42%, transparent 80%, rgba(13, 8, 6, 0.5) 100%); }
 
 /* Yazılar: görünürlüğü hero.js yönetir */
 .acilis { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--space);
-  background: radial-gradient(ellipse 75% 46% at 50% 50%, rgba(13, 8, 6, 0.78), rgba(13, 8, 6, 0.45) 55%, transparent 100%); }
+  background: radial-gradient(ellipse 75% 46% at 50% 50%, rgba(13, 8, 6, 0.55), rgba(13, 8, 6, 0.28) 55%, transparent 100%); }
 .acilis h1 img { width: clamp(250px, 44vw, 560px); height: auto; transform: rotate(-3deg); }
 .acilis p { margin: clamp(1.75rem, 4vw, 2.75rem) 0 0; font: 900 clamp(2rem, 5vw, 3.6rem)/0.98 var(--font-head); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85); }
 .kaydir { margin-top: 2rem; font-weight: 600; text-shadow: 0 2px 12px #000; }
 .kaydir i { display: block; width: 11px; height: 11px; margin: 0.4rem auto 0; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg); animation: kaydir 1.6s ease-in-out infinite; }
 @keyframes kaydir { 50% { translate: 0 6px; } }
-.yazi { position: absolute; left: 0; right: 0; top: max(calc(11 * var(--svh)), 88px); margin: 0 auto; max-width: 18ch; padding: 0 var(--space); text-align: center;
+.yazi { position: absolute; left: 0; right: 0; top: max(calc(11 * var(--svh)), 88px); margin: 0 auto; max-width: calc(23ch + 2 * var(--space)); padding: 0 var(--space); text-align: center;
   font-size: clamp(2.9rem, 7vw, 6rem); text-shadow: 0 2px 20px rgba(0, 0, 0, 0.75); opacity: 0; }
 
 /* Ürün seçimi: kavrulmadan sonra iki seçenekli durak, sonra menünün altında küçük anahtar */
